@@ -1,11 +1,10 @@
 <?php
-require_once __DIR__ . '/../vendor/autoload.php';
+require_once './vendor/autoload.php';
 
 use Dotenv\Dotenv;
 use App\Controller\CloudinaryController;
 
-$root = dirname(__DIR__);
-$dotenv = Dotenv::createImmutable($root);
+$dotenv = Dotenv::createImmutable('.');
 $dotenv->load();
 
 // Handle API requests (GET for images list)
@@ -43,7 +42,7 @@ if($_SERVER['REQUEST_METHOD'] === 'DELETE'){
 }
 
 // Now include header for page rendering
-include "header.php";
+include "./public/header.php";
 ?>
 <script>
 // Load images from Cloudinary in real-time
@@ -244,4 +243,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </div>
 </body>
-</html>
